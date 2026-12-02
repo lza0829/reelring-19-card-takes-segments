@@ -28,7 +28,7 @@ def list_cameras():
 def add_camera(body: CameraIn):
     with db() as conn:
         cur = conn.execute(
-            "INSERT INTO cameras(name, mount, rec_state) VALUES (?,?, '停录')",
+            "INSERT INTO cameras(name, mount, rec_state, disc_slots) VALUES (?,?, '停录', 4)",
             (body.name.strip(), body.mount.strip()),
         )
         cid = cur.lastrowid
@@ -70,5 +70,11 @@ def retire(camera_id: int):
         ).fetchone()
         if open_seg:
             raise HTTPException(409, "还有在写片段，不能撤")
+        # 名下还有卡（包括改挂过来的卡）时不能撤：卡上的段总得有台机位认领。
+        held = conn.execute(
+            "SELECT COUNT(*) AS c FROM media_cards WHERE camera_id=?", (camera_id,)
+        ).fetchone()["c"]
+        if held:
+            raise HTTPException(409, "名下还有卡，先把卡改挂走再撤机位")
         conn.execute("DELETE FROM cameras WHERE id=?", (camera_id,))
         return {"ok": True}

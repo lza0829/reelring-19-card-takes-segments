@@ -17,8 +17,12 @@ def face(camera_id: int = 1):
 def segments():
     with db() as conn:
         rows = conn.execute(
-            """SELECT s.*, c.name AS camera_name
-               FROM segments s JOIN cameras c ON c.id=s.camera_id
+            """SELECT s.*, c.name AS camera_name, m.label AS card_label,
+                      mc.name AS card_camera_name
+               FROM segments s
+               JOIN cameras c ON c.id=s.camera_id
+               LEFT JOIN media_cards m ON m.id=s.card_id
+               LEFT JOIN cameras mc ON mc.id=m.camera_id
                ORDER BY s.id DESC"""
         ).fetchall()
         return [row_dict(r) for r in rows]
@@ -28,10 +32,17 @@ def segments():
 def index_lines():
     with db() as conn:
         rows = conn.execute(
-            """SELECT i.*, s.seq, s.slot_no, s.state AS seg_state, s.frames, c.name AS camera_name
+            """SELECT i.*, i.camera_id AS index_camera_id,
+                      ic.name AS index_camera_name,
+                      s.seq, s.slot_no, s.state AS seg_state, s.frames,
+                      s.camera_id AS segment_camera_id,
+                      sc.name AS segment_camera_name,
+                      m.label AS card_label
                FROM index_lines i
                JOIN segments s ON s.id=i.segment_id
-               JOIN cameras c ON c.id=s.camera_id
+               LEFT JOIN cameras ic ON ic.id=i.camera_id
+               JOIN cameras sc ON sc.id=s.camera_id
+               LEFT JOIN media_cards m ON m.id=s.card_id
                ORDER BY i.id DESC"""
         ).fetchall()
         return [row_dict(r) for r in rows]

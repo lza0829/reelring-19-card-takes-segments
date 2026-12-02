@@ -192,3 +192,16 @@ th { color: var(--muted); font-weight: 700; }
 @media (max-width: 760px) {
   .dial-wrap { grid-template-columns: 1fr; }
 }
+
+/* —— 卡改挂（reelring-19） —— */
+.hint { color: var(--muted); font-size: 0.85rem; margin: 0 0 0.6rem; }
+.ok { color: #2f6b22; font-weight: 700; }
+.row-bad td { background: rgba(208, 18, 106, 0.08); }
+.chip-空 { color: var(--muted); }
+.chip-已封口 { background: var(--lime); }
+.chip-写入中 { background: var(--magenta); color: #fff; }
+.chip-空洞 { background: #1c1916; color: var(--lime); }
+.dial-stack { display: grid; gap: 1.2rem; }
+.dial-block { border-top: 1px dashed var(--line); padding-top: 0.8rem; }
+.dial-title { font-weight: 800; text-align: center; }
+.dial-block .dial { margin: 0.6rem auto; }

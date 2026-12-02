@@ -10,15 +10,17 @@ export default function Segments() {
   return (
     <section className="sheet">
       <h2>片段</h2>
+      <p className="hint">机位一列是这段的归属，卡一列是文件实际所在的卡。段跟着卡走时，两列一起改到新机位。</p>
       {err && <p className="err">{err}</p>}
       <table>
         <thead>
-          <tr><th>机位</th><th>序号</th><th>槽</th><th>帧</th><th>文件</th><th>索引</th><th>开写</th><th>封口</th></tr>
+          <tr><th>机位</th><th>卡</th><th>序号</th><th>槽</th><th>帧</th><th>文件</th><th>索引</th><th>开写</th><th>封口</th></tr>
         </thead>
         <tbody>
           {rows.map((s) => (
             <tr key={s.id}>
               <td>{s.camera_name}</td>
+              <td className="mono">{s.card_label || "—"}</td>
               <td className="mono">{s.seq}</td>
               <td className="mono">{s.slot_no}</td>
               <td>{s.frames}</td>
